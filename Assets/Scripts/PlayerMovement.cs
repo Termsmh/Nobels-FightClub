@@ -62,18 +62,15 @@ public class PlayerMovement : MonoBehaviour
 
         // Preserve the current vertical velocity (so gravity and jumping still work)
         rb.linearVelocity = new Vector3(targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
-        if (move.magnitude > 0)
+        if (move.x > 0)
         {
-            a.SetBool("IsWalking", true);
+            a.SetFloat("Walk", 1f);
         }
-        else if (move.magnitude == 0)
+        else if (move.x < 0)
         {
-            {
-                a.SetBool("IsWalking", false);
-
-            }
-            Debug.Log(move.magnitude);
+            a.SetFloat("Walk", -1f);
         }
+        else a.SetFloat("Walk", 0f);
 
 
     }
